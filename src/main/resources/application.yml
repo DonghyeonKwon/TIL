@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+cache:
+  enabled: true
+  rank-daily-ttl-seconds: 100
+
+spring:
+  application:
+    name: practice_project
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/leaderboard?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=utf8
+    username: app
+    password: app1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # 실습 편의. 운영에서는 none/validate 권장
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cache:
+    type: redis
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+    tags:
+      application: spring-boot
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+
